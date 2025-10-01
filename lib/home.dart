@@ -185,7 +185,8 @@ class _HomePageState extends State<HomePage> {
                   margin: const EdgeInsets.symmetric(vertical: 10),
                   decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(14),
-                    color: const Color(0xff1f2029),
+                    color: Colors.grey[100],
+                    border: Border.all(color: Colors.grey[300]!, width: 1),
                   ),
                   child: Column(
                     children: [
@@ -196,13 +197,13 @@ class _HomePageState extends State<HomePage> {
                             'Sub Total',
                             style: TextStyle(
                                 fontWeight: FontWeight.bold,
-                                color: Colors.white),
+                                color: Colors.black87),
                           ),
                           Text(
                             '\$40.32',
                             style: TextStyle(
                                 fontWeight: FontWeight.bold,
-                                color: Colors.white),
+                                color: Colors.black87),
                           ),
                         ],
                       ),
@@ -214,13 +215,13 @@ class _HomePageState extends State<HomePage> {
                             'Tax',
                             style: TextStyle(
                                 fontWeight: FontWeight.bold,
-                                color: Colors.white),
+                                color: Colors.black87),
                           ),
                           Text(
                             '\$4.32',
                             style: TextStyle(
                                 fontWeight: FontWeight.bold,
-                                color: Colors.white),
+                                color: Colors.black87),
                           ),
                         ],
                       ),
@@ -228,7 +229,7 @@ class _HomePageState extends State<HomePage> {
                         margin: const EdgeInsets.symmetric(vertical: 20),
                         height: 2,
                         width: double.infinity,
-                        color: Colors.white,
+                        color: Colors.grey[400],
                       ),
                       Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -237,13 +238,13 @@ class _HomePageState extends State<HomePage> {
                             'Total',
                             style: TextStyle(
                                 fontWeight: FontWeight.bold,
-                                color: Colors.white),
+                                color: Colors.black87),
                           ),
                           Text(
                             '\$44.64',
                             style: TextStyle(
                                 fontWeight: FontWeight.bold,
-                                color: Colors.white),
+                                color: Colors.black87),
                           ),
                         ],
                       ),
@@ -289,7 +290,8 @@ class _HomePageState extends State<HomePage> {
       margin: const EdgeInsets.only(bottom: 10),
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(14),
-        color: const Color(0xff1f2029),
+        color: Colors.grey[100],
+        border: Border.all(color: Colors.grey[300]!, width: 1),
       ),
       child: Row(
         children: [
@@ -314,7 +316,7 @@ class _HomePageState extends State<HomePage> {
                   style: const TextStyle(
                     fontSize: 10,
                     fontWeight: FontWeight.bold,
-                    color: Colors.white,
+                    color: Colors.black87,
                   ),
                 ),
                 const SizedBox(height: 10),
@@ -323,7 +325,7 @@ class _HomePageState extends State<HomePage> {
                   style: const TextStyle(
                     fontSize: 14,
                     fontWeight: FontWeight.bold,
-                    color: Colors.white,
+                    color: Colors.black87,
                   ),
                 )
               ],
@@ -334,7 +336,7 @@ class _HomePageState extends State<HomePage> {
             style: const TextStyle(
               fontSize: 16,
               fontWeight: FontWeight.bold,
-              color: Colors.white,
+              color: Colors.black87,
             ),
           ),
         ],
@@ -353,7 +355,8 @@ class _HomePageState extends State<HomePage> {
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(18),
-        color: const Color(0xff1f2029),
+        color: Colors.grey[50],
+        border: Border.all(color: Colors.grey[300]!, width: 1),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -372,7 +375,7 @@ class _HomePageState extends State<HomePage> {
           Text(
             title,
             style: const TextStyle(
-              color: Colors.white,
+              color: Colors.black87,
               fontWeight: FontWeight.bold,
               fontSize: 14,
             ),
@@ -390,8 +393,8 @@ class _HomePageState extends State<HomePage> {
               ),
               Text(
                 item,
-                style: const TextStyle(
-                  color: Colors.white60,
+                style: TextStyle(
+                  color: Colors.grey[600],
                   fontSize: 12,
                 ),
               ),
@@ -410,10 +413,10 @@ class _HomePageState extends State<HomePage> {
       padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 24),
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(10),
-        color: const Color(0xff1f2029),
+        color: Colors.white,
         border: isActive
             ? Border.all(color: Colors.deepOrangeAccent, width: 3)
-            : Border.all(color: const Color(0xff1f2029), width: 3),
+            : Border.all(color: Colors.grey[300]!, width: 1),
       ),
       child: Row(
         children: [
@@ -426,7 +429,7 @@ class _HomePageState extends State<HomePage> {
             title,
             style: const TextStyle(
               fontSize: 14,
-              color: Colors.white,
+              color: Colors.black87,
               fontWeight: FontWeight.bold,
             ),
           )
@@ -451,7 +454,7 @@ class _HomePageState extends State<HomePage> {
             Text(
               title,
               style: const TextStyle(
-                color: Colors.white,
+                color: Colors.black87,
                 fontSize: 20,
                 fontWeight: FontWeight.bold,
               ),
@@ -459,8 +462,8 @@ class _HomePageState extends State<HomePage> {
             const SizedBox(height: 6),
             Text(
               subTitle,
-              style: const TextStyle(
-                color: Colors.white54,
+              style: TextStyle(
+                color: Colors.grey[600],
                 fontSize: 10,
               ),
             ),
@@ -479,18 +482,19 @@ class _HomePageState extends State<HomePage> {
         height: 40,
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(18),
-          color: const Color(0xff1f2029),
+          color: Colors.grey[100],
+          border: Border.all(color: Colors.grey[300]!, width: 1),
         ),
         child: Row(
-          children: const [
+          children: [
             Icon(
               Icons.search,
-              color: Colors.white54,
+              color: Colors.grey[600],
             ),
-            SizedBox(width: 10),
+            const SizedBox(width: 10),
             Text(
               'Search menu here...',
-              style: TextStyle(color: Colors.white54, fontSize: 11),
+              style: TextStyle(color: Colors.grey[600], fontSize: 11),
             )
           ],
         ));

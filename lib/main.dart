@@ -1,5 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_pos_app/home.dart';
+import 'package:flutter_pos_app/events.dart';
+import 'package:flutter_pos_app/menu.dart';
+import 'package:flutter_pos_app/history.dart';
+import 'package:flutter_pos_app/settings.dart';
 
 void main() {
   runApp(const MyApp());
@@ -13,7 +17,9 @@ class MyApp extends StatelessWidget {
     return MaterialApp(
       title: 'POS Food',
       theme: ThemeData(
-        primarySwatch: Colors.blue,
+        primarySwatch: Colors.deepOrange,
+        brightness: Brightness.light,
+        scaffoldBackgroundColor: Colors.white,
       ),
       home: const MainPage(),
       debugShowCheckedModeBanner: false,
@@ -36,13 +42,13 @@ class _MainPageState extends State<MainPage> {
       case 'Home':
         return const HomePage();
       case 'Menu':
-        return Container();
+        return const MenuPage();
       case 'History':
-        return Container();
-      case 'Promos':
-        return Container();
+        return const HistoryPage();
+      case 'Events':
+        return const EventsPage();
       case 'Settings':
-        return Container();
+        return const SettingsPage();
 
       default:
         return const HomePage();
@@ -58,7 +64,7 @@ class _MainPageState extends State<MainPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xff1f2029),
+      backgroundColor: Colors.grey[100],
       body: Row(
         children: [
           Container(
@@ -71,11 +77,11 @@ class _MainPageState extends State<MainPage> {
             child: Container(
               margin: const EdgeInsets.only(top: 24, right: 12),
               padding: const EdgeInsets.only(top: 12, right: 12, left: 12),
-              decoration: const BoxDecoration(
-                borderRadius: BorderRadius.only(
+              decoration: BoxDecoration(
+                borderRadius: const BorderRadius.only(
                     topLeft: Radius.circular(12),
                     topRight: Radius.circular(12)),
-                color: Color(0xff17181f),
+                color: Colors.white,
               ),
               child: _pageView(),
             ),
@@ -105,12 +111,12 @@ class _MainPageState extends State<MainPage> {
               icon: Icons.history_toggle_off_rounded,
             ),
             _itemMenu(
-              menu: 'Promos',
-              icon: Icons.discount_outlined,
+              menu: 'Events',
+              icon: Icons.event_outlined,
             ),
             _itemMenu(
               menu: 'Settings',
-              icon: Icons.sports_soccer_outlined,
+              icon: Icons.settings_outlined,
             ),
           ],
         ),
@@ -137,7 +143,7 @@ class _MainPageState extends State<MainPage> {
         const Text(
           'POSFood',
           style: TextStyle(
-            color: Colors.white,
+            color: Colors.black87,
             fontSize: 8,
             fontWeight: FontWeight.bold,
           ),
@@ -167,12 +173,15 @@ class _MainPageState extends State<MainPage> {
                 children: [
                   Icon(
                     icon,
-                    color: Colors.white,
+                    color: pageActive == menu ? Colors.white : Colors.black87,
                   ),
                   const SizedBox(height: 5),
                   Text(
                     menu,
-                    style: const TextStyle(color: Colors.white, fontSize: 10),
+                    style: TextStyle(
+                      color: pageActive == menu ? Colors.white : Colors.black87,
+                      fontSize: 10,
+                    ),
                   ),
                 ],
               ),
