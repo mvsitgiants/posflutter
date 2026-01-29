@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_pos_app/utils/responsive.dart';
 
 class EventsPage extends StatefulWidget {
   const EventsPage({Key? key}) : super(key: key);
@@ -15,7 +16,8 @@ class _EventsPageState extends State<EventsPage> {
       'date': 'June 15, 2024',
       'time': '10:00 AM - 8:00 PM',
       'location': 'Central Park',
-      'description': 'Join us for a delightful summer food festival featuring local restaurants and food vendors.',
+      'description':
+          'Join us for a delightful summer food festival featuring local restaurants and food vendors.',
       'attendees': 250,
       'status': 'Upcoming',
       'category': 'Festival',
@@ -26,7 +28,8 @@ class _EventsPageState extends State<EventsPage> {
       'date': 'June 20, 2024',
       'time': '2:00 PM - 4:00 PM',
       'location': 'Main Kitchen',
-      'description': 'Learn to cook signature dishes from our head chef in this exclusive cooking class.',
+      'description':
+          'Learn to cook signature dishes from our head chef in this exclusive cooking class.',
       'attendees': 30,
       'status': 'Open',
       'category': 'Workshop',
@@ -37,7 +40,8 @@ class _EventsPageState extends State<EventsPage> {
       'date': 'June 25, 2024',
       'time': '7:00 PM - 11:00 PM',
       'location': 'Restaurant Main Hall',
-      'description': 'An elegant evening of fine wines paired with exquisite cuisine.',
+      'description':
+          'An elegant evening of fine wines paired with exquisite cuisine.',
       'attendees': 80,
       'status': 'Almost Full',
       'category': 'Dinner',
@@ -48,7 +52,8 @@ class _EventsPageState extends State<EventsPage> {
       'date': 'July 1, 2024',
       'time': '11:00 AM - 1:00 PM',
       'location': 'Main Kitchen',
-      'description': 'Fun and educational cooking session for kids aged 8-14. Learn to make pizza and desserts!',
+      'description':
+          'Fun and educational cooking session for kids aged 8-14. Learn to make pizza and desserts!',
       'attendees': 20,
       'status': 'Open',
       'category': 'Workshop',
@@ -59,7 +64,8 @@ class _EventsPageState extends State<EventsPage> {
       'date': 'July 10, 2024',
       'time': '5:00 PM - 10:00 PM',
       'location': 'Outdoor Patio',
-      'description': 'Enjoy delicious BBQ while listening to live acoustic music under the stars.',
+      'description':
+          'Enjoy delicious BBQ while listening to live acoustic music under the stars.',
       'attendees': 150,
       'status': 'Upcoming',
       'category': 'Entertainment',
@@ -70,7 +76,8 @@ class _EventsPageState extends State<EventsPage> {
       'date': 'July 15, 2024',
       'time': '12:00 PM - 3:00 PM',
       'location': 'Restaurant Main Hall',
-      'description': 'Discover amazing plant-based dishes and learn about vegan cuisine.',
+      'description':
+          'Discover amazing plant-based dishes and learn about vegan cuisine.',
       'attendees': 45,
       'status': 'Open',
       'category': 'Tasting',
@@ -78,13 +85,22 @@ class _EventsPageState extends State<EventsPage> {
   ];
 
   String selectedCategory = 'All';
-  final List<String> categories = ['All', 'Festival', 'Workshop', 'Dinner', 'Entertainment', 'Tasting'];
+  final List<String> categories = [
+    'All',
+    'Festival',
+    'Workshop',
+    'Dinner',
+    'Entertainment',
+    'Tasting'
+  ];
 
   @override
   Widget build(BuildContext context) {
     final filteredEvents = selectedCategory == 'All'
         ? events
-        : events.where((event) => event['category'] == selectedCategory).toList();
+        : events
+            .where((event) => event['category'] == selectedCategory)
+            .toList();
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -94,16 +110,24 @@ class _EventsPageState extends State<EventsPage> {
         _categoryFilter(),
         const SizedBox(height: 20),
         Expanded(
-          child: GridView.builder(
-            gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-              crossAxisCount: 3,
-              childAspectRatio: 1.1,
-              crossAxisSpacing: 20,
-              mainAxisSpacing: 20,
-            ),
-            itemCount: filteredEvents.length,
-            itemBuilder: (context, index) {
-              return _eventCard(filteredEvents[index]);
+          child: LayoutBuilder(
+            builder: (context, constraints) {
+              final isMobile = Responsive.isMobile(context);
+              final isTablet = Responsive.isTablet(context);
+              final crossAxisCount = Responsive.getGridColumns(context);
+
+              return GridView.builder(
+                gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                  crossAxisCount: crossAxisCount,
+                  childAspectRatio: isMobile ? 1.3 : (isTablet ? 1.2 : 1.1),
+                  crossAxisSpacing: Responsive.getPadding(context) * 1.5,
+                  mainAxisSpacing: Responsive.getPadding(context) * 1.5,
+                ),
+                itemCount: filteredEvents.length,
+                itemBuilder: (context, index) {
+                  return _eventCard(filteredEvents[index]);
+                },
+              );
             },
           ),
         ),
@@ -118,20 +142,20 @@ class _EventsPageState extends State<EventsPage> {
         Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const Text(
+            Text(
               'Events & Activities',
               style: TextStyle(
                 color: Colors.black87,
-                fontSize: 24,
+                fontSize: Responsive.getFontSize(context, 24),
                 fontWeight: FontWeight.bold,
               ),
             ),
-            const SizedBox(height: 6),
+            SizedBox(height: Responsive.scaleHeight(6)),
             Text(
               'Upcoming restaurant events and special occasions',
               style: TextStyle(
                 color: Colors.grey[600],
-                fontSize: 12,
+                fontSize: Responsive.getFontSize(context, 12),
               ),
             ),
           ],
@@ -139,13 +163,19 @@ class _EventsPageState extends State<EventsPage> {
         ElevatedButton.icon(
           onPressed: () {},
           icon: const Icon(Icons.add, size: 18),
-          label: const Text('Create Event'),
+          label: Text(
+            'Create Event',
+            style: TextStyle(
+              fontSize: Responsive.getFontSize(context, 14),
+              fontWeight: FontWeight.w600,
+            ),
+          ),
           style: ElevatedButton.styleFrom(
-            primary: Colors.deepOrange,
-            onPrimary: Colors.white,
-            padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
+            backgroundColor: Colors.deepOrange,
+            foregroundColor: Colors.white,
+            padding: Responsive.scaledSymmetric(horizontal: 20, vertical: 12),
             shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(10),
+              borderRadius: BorderRadius.circular(Responsive.scaleRadius(10)),
             ),
           ),
         ),
@@ -155,7 +185,7 @@ class _EventsPageState extends State<EventsPage> {
 
   Widget _categoryFilter() {
     return Container(
-      height: 45,
+      height: Responsive.scaleHeight(45),
       child: ListView.builder(
         scrollDirection: Axis.horizontal,
         itemCount: categories.length,
@@ -169,10 +199,10 @@ class _EventsPageState extends State<EventsPage> {
               });
             },
             child: Container(
-              margin: const EdgeInsets.only(right: 12),
-              padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 10),
+              margin: EdgeInsets.only(right: Responsive.scaleWidth(12)),
+              padding: Responsive.scaledSymmetric(horizontal: 24, vertical: 10),
               decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(10),
+                borderRadius: BorderRadius.circular(Responsive.scaleRadius(10)),
                 color: isSelected ? Colors.deepOrange : Colors.white,
                 border: Border.all(
                   color: isSelected ? Colors.deepOrange : Colors.grey[300]!,
@@ -185,7 +215,7 @@ class _EventsPageState extends State<EventsPage> {
                   style: TextStyle(
                     color: isSelected ? Colors.white : Colors.black87,
                     fontWeight: FontWeight.bold,
-                    fontSize: 14,
+                    fontSize: Responsive.getFontSize(context, 14),
                   ),
                 ),
               ),
@@ -214,7 +244,7 @@ class _EventsPageState extends State<EventsPage> {
 
     return Container(
       decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(Responsive.scaleRadius(16)),
         color: Colors.white,
         border: Border.all(color: Colors.grey[300]!, width: 1),
         boxShadow: [
@@ -227,7 +257,7 @@ class _EventsPageState extends State<EventsPage> {
         ],
       ),
       child: Padding(
-        padding: const EdgeInsets.all(16),
+        padding: Responsive.scaledPaddingAll(16),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -235,99 +265,106 @@ class _EventsPageState extends State<EventsPage> {
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                  padding:
+                      Responsive.scaledSymmetric(horizontal: 12, vertical: 6),
                   decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(20),
+                    borderRadius:
+                        BorderRadius.circular(Responsive.scaleRadius(20)),
                     color: Colors.deepOrange.withOpacity(0.1),
                   ),
                   child: Text(
                     event['category'],
-                    style: const TextStyle(
+                    style: TextStyle(
                       color: Colors.deepOrange,
-                      fontSize: 10,
+                      fontSize: Responsive.getFontSize(context, 10),
                       fontWeight: FontWeight.bold,
                     ),
                   ),
                 ),
                 Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                  padding:
+                      Responsive.scaledSymmetric(horizontal: 10, vertical: 4),
                   decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(12),
+                    borderRadius:
+                        BorderRadius.circular(Responsive.scaleRadius(12)),
                     color: statusColor.withOpacity(0.1),
                   ),
                   child: Text(
                     event['status'],
                     style: TextStyle(
                       color: statusColor,
-                      fontSize: 10,
+                      fontSize: Responsive.getFontSize(context, 10),
                       fontWeight: FontWeight.bold,
                     ),
                   ),
                 ),
               ],
             ),
-            const SizedBox(height: 12),
+            SizedBox(height: Responsive.scaleHeight(12)),
             Text(
               event['title'],
-              style: const TextStyle(
+              style: TextStyle(
                 color: Colors.black87,
-                fontSize: 16,
+                fontSize: Responsive.getFontSize(context, 16),
                 fontWeight: FontWeight.bold,
               ),
               maxLines: 2,
               overflow: TextOverflow.ellipsis,
             ),
-            const SizedBox(height: 8),
+            SizedBox(height: Responsive.scaleHeight(8)),
             Row(
               children: [
-                Icon(Icons.calendar_today, size: 14, color: Colors.grey[600]),
-                const SizedBox(width: 6),
+                Icon(Icons.calendar_today,
+                    size: Responsive.scaleWidth(14), color: Colors.grey[600]),
+                SizedBox(width: Responsive.scaleWidth(6)),
                 Text(
                   event['date'],
                   style: TextStyle(
                     color: Colors.grey[700],
-                    fontSize: 11,
+                    fontSize: Responsive.getFontSize(context, 11),
                   ),
                 ),
               ],
             ),
-            const SizedBox(height: 6),
+            SizedBox(height: Responsive.scaleHeight(6)),
             Row(
               children: [
-                Icon(Icons.access_time, size: 14, color: Colors.grey[600]),
-                const SizedBox(width: 6),
+                Icon(Icons.access_time,
+                    size: Responsive.scaleWidth(14), color: Colors.grey[600]),
+                SizedBox(width: Responsive.scaleWidth(6)),
                 Text(
                   event['time'],
                   style: TextStyle(
                     color: Colors.grey[700],
-                    fontSize: 11,
+                    fontSize: Responsive.getFontSize(context, 11),
                   ),
                 ),
               ],
             ),
-            const SizedBox(height: 6),
+            SizedBox(height: Responsive.scaleHeight(6)),
             Row(
               children: [
-                Icon(Icons.location_on, size: 14, color: Colors.grey[600]),
-                const SizedBox(width: 6),
+                Icon(Icons.location_on,
+                    size: Responsive.scaleWidth(14), color: Colors.grey[600]),
+                SizedBox(width: Responsive.scaleWidth(6)),
                 Expanded(
                   child: Text(
                     event['location'],
                     style: TextStyle(
                       color: Colors.grey[700],
-                      fontSize: 11,
+                      fontSize: Responsive.getFontSize(context, 11),
                     ),
                     overflow: TextOverflow.ellipsis,
                   ),
                 ),
               ],
             ),
-            const SizedBox(height: 10),
+            SizedBox(height: Responsive.scaleHeight(10)),
             Text(
               event['description'],
               style: TextStyle(
                 color: Colors.grey[600],
-                fontSize: 11,
+                fontSize: Responsive.getFontSize(context, 11),
               ),
               maxLines: 2,
               overflow: TextOverflow.ellipsis,
@@ -339,13 +376,15 @@ class _EventsPageState extends State<EventsPage> {
               children: [
                 Row(
                   children: [
-                    Icon(Icons.people, size: 16, color: Colors.grey[600]),
-                    const SizedBox(width: 6),
+                    Icon(Icons.people,
+                        size: Responsive.scaleWidth(16),
+                        color: Colors.grey[600]),
+                    SizedBox(width: Responsive.scaleWidth(6)),
                     Text(
                       '${event['attendees']} attendees',
                       style: TextStyle(
                         color: Colors.grey[700],
-                        fontSize: 11,
+                        fontSize: Responsive.getFontSize(context, 11),
                         fontWeight: FontWeight.w500,
                       ),
                     ),
@@ -353,7 +392,8 @@ class _EventsPageState extends State<EventsPage> {
                 ),
                 IconButton(
                   onPressed: () {},
-                  icon: const Icon(Icons.arrow_forward_ios, size: 14),
+                  icon: Icon(Icons.arrow_forward_ios,
+                      size: Responsive.scaleWidth(14)),
                   color: Colors.deepOrange,
                   padding: EdgeInsets.zero,
                   constraints: const BoxConstraints(),
@@ -365,4 +405,4 @@ class _EventsPageState extends State<EventsPage> {
       ),
     );
   }
-} 
+}
